@@ -23,40 +23,40 @@
     </header>
 
     <!-- 2. YouTubeカード (2本並び) -->
-<section class="card youtube-card">
-  <div class="card-header">
-    <span class="badge">YouTube</span>
-    <span class="card-subtitle">Featured Videos</span>
-  </div>
-  
-  <div class="video-grid">
-    <!-- 1本目の動画 -->
-    <div class="video-container">
-      <iframe 
-        src="https://www.youtube.com/embed/AcR6Q9_Nv94" 
-        title="YouTube video 1" 
-        frameborder="0" 
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
-        referrerpolicy="strict-origin-when-cross-origin" 
-        allowfullscreen>
-      </iframe>
-    </div>
+    <section class="card youtube-card">
+      <div class="card-header">
+        <span class="badge">YouTube</span>
+        <span class="card-subtitle">Featured Videos</span>
+      </div>
+      
+      <div class="video-grid">
+        <!-- 1本目の動画 -->
+        <div class="video-container">
+          <iframe 
+            src="https://www.youtube.com/embed/AcR6Q9_Nv94" 
+            title="YouTube video 1" 
+            frameborder="0" 
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+            referrerpolicy="strict-origin-when-cross-origin" 
+            allowfullscreen>
+          </iframe>
+        </div>
 
-    <!-- 2本目の動画 -->
-    <div class="video-container">
-      <iframe 
-        src="https://www.youtube.com/embed/j0i6TSw_pyw" 
-        title="YouTube video 2" 
-        frameborder="0" 
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
-        referrerpolicy="strict-origin-when-cross-origin" 
-        allowfullscreen>
-      </iframe>
-    </div>
-  </div>
-</section>
+        <!-- 2本目の動画 -->
+        <div class="video-container">
+          <iframe 
+            src="https://www.youtube.com/embed/j0i6TSw_pyw" 
+            title="YouTube video 2" 
+            frameborder="0" 
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+            referrerpolicy="strict-origin-when-cross-origin" 
+            allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+    </section>
 
-    <!-- 3. ステータスカード (1列分) -->
+    <!-- 3. ステータスカード (全幅) -->
     <section class="card status-card">
       <div class="card-header">
         <span class="badge">Status</span>
@@ -106,6 +106,190 @@
           <span class="cat-icon">✨</span>
           <span class="cat-label">Wish List</span>
         </button>
+      </div>
+    </section>
+
+    <!-- 4.5. デスク配線図カード (全幅・インタラクティブ) -->
+    <section class="card routing-card">
+      <div class="card-header">
+        <div>
+          <span class="badge">Signal Routing</span>
+          <span class="card-subtitle" style="margin-left: 8px;">デバイスをクリックで製品詳細 / Main PCでパーツ一覧を表示</span>
+        </div>
+        <span class="routing-mode-pill">SIGNAL ONLY / NO POWER</span>
+      </div>
+
+      <div class="routing-scroll-wrap">
+        <div class="routing-canvas">
+          <!-- 背景の直交配線レイヤー (SVG) -->
+          <svg class="routing-lines" viewBox="0 0 920 560" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- 02 INPUT DEVICES エリア破線枠 -->
+            <rect x="12" y="126" width="274" height="416" rx="18" stroke="rgba(100, 116, 139, 0.35)" stroke-width="1.2" stroke-dasharray="5 5" fill="rgba(255, 255, 255, 0.06)"/>
+
+            <!-- 01 NETWORK 配線 -->
+            <!-- Modem -> Router -->
+            <path d="M 136 62 L 176 62" class="wire-path"/>
+            <!-- Router -> Main PC [10GbE LAN] -->
+            <path d="M 292 62 L 312 62 Q 320 62 320 70 L 320 184 Q 320 192 328 192 L 348 192" class="wire-path"/>
+
+            <!-- 02 INPUT DEVICES 配線 -->
+            <!-- Keychron Q9 Plus -> Main PC [USB] -->
+            <path d="M 216 191 L 288 191 Q 296 191 296 199 L 296 228 Q 296 236 304 236 L 348 236" class="wire-path"/>
+            <!-- Arbiter Studio AKITSU -> Main PC [Lightning Gaming] -->
+            <path d="M 216 283 L 348 283" class="wire-path"/>
+            <!-- MX Master 3S -> Main PC [Lightning Gaming] -->
+            <path d="M 216 375 L 288 375 Q 296 375 296 367 L 296 336 Q 296 328 304 328 L 348 328" class="wire-path"/>
+            <!-- Flydigi VADER4 PRO -> Main PC [USB] -->
+            <path d="M 216 467 L 304 467 Q 312 467 312 459 L 312 380 Q 312 372 320 372 L 348 372" class="wire-path"/>
+
+            <!-- 04 DISPLAYS 配線 -->
+            <!-- Main PC [DP] -> Main Monitor -->
+            <path d="M 572 182 L 606 182 Q 614 182 614 174 L 614 80 Q 614 72 622 72 L 706 72" class="wire-path wire-accent"/>
+            <!-- Main PC [HDMI] -> Sub Monitor -->
+            <path d="M 572 218 L 622 218 Q 630 218 630 210 L 630 164 Q 630 156 638 156 L 706 156" class="wire-path"/>
+
+            <!-- 05 AUDIO 配線 -->
+            <!-- Universal Audio SD-1 -> TOPPING [IN 1L] (XLR) -->
+            <path d="M 685 302 L 685 314 Q 685 322 677 322 L 632 322 Q 624 322 624 330 L 624 366 Q 624 374 632 374 L 646 374" class="wire-path"/>
+            <!-- Main PC [ULTRA USB POWER] <-> TOPPING [USB] -->
+            <path d="M 572 416 L 596 416 Q 604 416 604 424 L 604 430 Q 604 438 612 438 L 678 438 Q 686 438 686 430 L 686 416" class="wire-path wire-accent"/>
+            <!-- TOPPING [Headphone Out] -> Technics EAH-TZ700 -->
+            <path d="M 786 374 L 833 374 Q 841 374 841 366 L 841 302" class="wire-path"/>
+            <!-- TOPPING [SPDIF] -> YAMAHA RX-V6A -->
+            <path d="M 746 416 L 746 440 Q 746 448 738 448 L 693 448 Q 685 448 685 456 L 685 474" class="wire-path"/>
+            <!-- YAMAHA RX-V6A -> Meze Audio 99 Classics -->
+            <path d="M 740 506 L 794 506" class="wire-path"/>
+          </svg>
+
+          <!-- セクション見出しラベル -->
+          <span class="zone-label" style="left: 2.17%; top: 2.8%;">01 NETWORK</span>
+          <span class="zone-label" style="left: 2.61%; top: 24.2%;">02 INPUT DEVICES</span>
+          <span class="zone-label" style="left: 37.83%; top: 22.8%;">03 CORE</span>
+          <span class="zone-label" style="left: 76.74%; top: 2.8%;">04 DISPLAYS</span>
+          <span class="zone-label" style="left: 66.52%; top: 38.6%;">05 AUDIO</span>
+
+          <!-- ケーブル種別ピルラベル -->
+          <span class="cable-pill" style="left: 16.95%; top: 11.07%;">LAN</span>
+          <span class="cable-pill" style="left: 34.78%; top: 22.3%;">LAN</span>
+          <span class="cable-pill" style="left: 27.8%; top: 34.1%;">USB Wired</span>
+          <span class="cable-pill" style="left: 28.5%; top: 50.5%;">8K Dongle</span>
+          <span class="cable-pill" style="left: 27.8%; top: 66.9%;">Logi Bolt</span>
+          <span class="cable-pill" style="left: 28.3%; top: 83.4%;">USB Wired</span>
+          <span class="cable-pill is-accent" style="left: 71.7%; top: 12.85%;">DisplayPort</span>
+          <span class="cable-pill" style="left: 72.6%; top: 27.85%;">HDMI</span>
+          <span class="cable-pill" style="left: 71.0%; top: 57.5%;">XLR</span>
+          <span class="cable-pill is-accent" style="left: 70.1%; top: 78.2%;">USB</span>
+          <span class="cable-pill" style="left: 91.4%; top: 60.7%;">Analog</span>
+          <span class="cable-pill" style="left: 81.1%; top: 80.0%;">SPDIF</span>
+          <span class="cable-pill" style="left: 83.3%; top: 90.35%;">Analog</span>
+
+          <!-- ================= 01 NETWORK (非公開のためリンクなし) ================= -->
+          <div class="route-node is-static" style="left: 2.17%; top: 6.79%; width: 12.61%; height: 8.57%;">
+            <div class="node-title">Modem</div>
+            <div class="node-sub">Internet uplink</div>
+          </div>
+
+          <div class="route-node is-static" style="left: 19.13%; top: 6.79%; width: 12.61%; height: 8.57%;">
+            <div class="node-title">Router</div>
+            <div class="node-sub">Local network</div>
+          </div>
+
+          <!-- ================= 02 INPUT DEVICES (公開デバイス・リンク化) ================= -->
+          <a href="https://keychron.co.jp/products/keychron-q9-qmk-custom-mechanical-keyboard-us-ansi-layout?variant=42804347011243" target="_blank" rel="noopener noreferrer" class="route-node is-link" style="left: 2.61%; top: 27.86%; width: 20.87%; height: 12.50%;">
+            <div class="node-title">Keychron Q9 Plus <span class="node-arrow">↗</span></div>
+            <div class="node-sub">Keyboard</div>
+          </a>
+
+          <a href="https://arbiterstudio.com/products/akitsu-carbon-fiber-8k-wireless-gaming-mouse?srsltid=AfmBOorPtvNtIu0nTfYzAqEchpLPEch36WBtGSXxm7yKEN_ZLFtjo8f2" target="_blank" rel="noopener noreferrer" class="route-node is-link" style="left: 2.61%; top: 44.29%; width: 20.87%; height: 12.50%;">
+            <div class="node-title">Arbiter Studio AKITSU <span class="node-arrow">↗</span></div>
+            <div class="node-sub">8K Wireless Mouse</div>
+          </a>
+
+          <a href="https://www.logicool.co.jp/ja-jp/products/mice/mx-master-3s.html" target="_blank" rel="noopener noreferrer" class="route-node is-link" style="left: 2.61%; top: 60.71%; width: 20.87%; height: 12.50%;">
+            <div class="node-title">MX Master 3S <span class="node-arrow">↗</span></div>
+            <div class="node-sub">Productivity Mouse</div>
+          </a>
+
+          <a href="https://www.scythe.co.jp/category/product/gaming-accessories/gamepad/vader4pro/" target="_blank" rel="noopener noreferrer" class="route-node is-link" style="left: 2.61%; top: 77.14%; width: 20.87%; height: 12.50%;">
+            <div class="node-title">Flydigi VADER4 PRO <span class="node-arrow">↗</span></div>
+            <div class="node-sub">Gamepad</div>
+          </a>
+
+          <!-- ================= 03 CORE: Main PC (クリックで #modal-pc を開く) ================= -->
+          <button type="button" class="route-node is-core js-open-modal" data-target="modal-pc" style="left: 37.83%; top: 26.43%; width: 24.35%; height: 57.14%;">
+            <!-- ポート端子バッジ (左辺) -->
+            <span class="port-tag left" style="top: 13.7%;">10GbE LAN</span>
+            <span class="port-tag left" style="top: 27.5%;">USB</span>
+            <span class="port-tag left is-blue" style="top: 42.2%;">Lightning Gaming</span>
+            <span class="port-tag left is-blue" style="top: 56.2%;">Lightning Gaming</span>
+            <span class="port-tag left" style="top: 70.0%;">USB</span>
+
+            <!-- ポート端子バッジ (右辺) -->
+            <span class="port-tag right is-blue" style="top: 10.6%;">DP</span>
+            <span class="port-tag right" style="top: 21.8%;">HDMI</span>
+            <span class="port-tag right is-blue" style="top: 83.7%;">ULTRA USB POWER</span>
+
+            <div class="core-header">
+              <div>
+                <div class="core-title">Main PC</div>
+                <div class="core-sub">THE DESK'S CENTRAL HUB</div>
+              </div>
+              <span class="core-action-badge">Parts ↗</span>
+            </div>
+
+            <div class="core-specs">
+              <div class="spec-row"><span class="spec-k">PROCESSOR</span><span class="spec-v">Ryzen 7 9700X</span></div>
+              <div class="spec-row"><span class="spec-k">GRAPHICS</span><span class="spec-v">RX 9070 XT Steel Legend Dark</span></div>
+              <div class="spec-row"><span class="spec-k">MOTHERBOARD</span><span class="spec-v">ASRock B850 LiveMixer WiFi</span></div>
+              <div class="spec-row"><span class="spec-k">NETWORK</span><span class="spec-v">RTL8127 10GbE</span></div>
+            </div>
+
+            <div class="core-internal">
+              <span class="spec-k">INTERNAL AUDIO ROUTING</span>
+              <div class="internal-pill">UA LUNA → Loopback → Discord</div>
+            </div>
+          </button>
+
+          <!-- ================= 04 DISPLAYS (公開デバイス・リンク化) ================= -->
+          <a href="https://www.amazon.co.jp/Amzfast-%E3%82%B2%E3%83%BC%E3%83%9F%E3%83%B3%E3%82%B0%E3%83%A2%E3%83%8B%E3%82%BF%E3%83%BC-%E6%9B%B2%E9%9D%A2%E3%82%A6%E3%83%AB%E3%83%88%E3%83%A9%E3%83%AF%E3%82%A4%E3%83%89-3440x1440-130-sRGB/dp/B0DZ6LG8PZ?ref_=ast_sto_dp&th=1&psc=1" target="_blank" rel="noopener noreferrer" class="route-node is-link" style="left: 76.74%; top: 6.79%; width: 21.52%; height: 12.14%;">
+            <span class="port-tag left" style="top: 50%;">DP</span>
+            <div class="node-title">Main Monitor <span class="node-arrow">↗</span></div>
+            <div class="node-sub">34" Curved Ultrawide</div>
+          </a>
+
+          <a href="https://www.lg.com/jp/monitors/gaming-monitors/27gx700a-b/?srsltid=AfmBOopUMDI8Vs8VPf6Qs-6c6rK10Xw3WzmCdutnqnoJA45bYbz1GAfF" target="_blank" rel="noopener noreferrer" class="route-node is-link" style="left: 76.74%; top: 21.79%; width: 21.52%; height: 12.14%;">
+            <span class="port-tag left" style="top: 50%;">HDMI</span>
+            <div class="node-title">Sub Monitor <span class="node-arrow">↗</span></div>
+            <div class="node-sub">LG 27GX700A-B</div>
+          </a>
+
+          <!-- ================= 05 AUDIO (公開デバイス・リンク化) ================= -->
+          <a href="https://www.amazon.co.jp/Universal-Audio-SD-1-%E3%83%80%E3%82%A4%E3%83%8A%E3%83%9F%E3%83%83%E3%82%AF%E3%83%9E%E3%82%A4%E3%82%AF-%E3%83%AD%E3%83%95%E3%82%A9%E3%83%B3/dp/B0B8VGY3M7" target="_blank" rel="noopener noreferrer" class="route-node is-link" style="left: 66.52%; top: 42.50%; width: 15.87%; height: 11.43%;">
+            <div class="node-title">UA SD-1 <span class="node-arrow">↗</span></div>
+            <div class="node-sub">Microphone</div>
+          </a>
+
+          <a href="https://jp.technics.com/products/tz700/" target="_blank" rel="noopener noreferrer" class="route-node is-link" style="left: 84.57%; top: 42.50%; width: 13.70%; height: 11.43%;">
+            <div class="node-title">Technics <span class="node-arrow">↗</span></div>
+            <div class="node-sub">EAH-TZ700</div>
+          </a>
+
+          <a href="https://topping.pro/e2x2-otg/" target="_blank" rel="noopener noreferrer" class="route-node is-link" style="left: 70.22%; top: 61.07%; width: 15.22%; height: 13.21%;">
+            <span class="port-tag left" style="top: 43%;">IN 1L</span>
+            <div class="node-title">TOPPING E2×2 OTG <span class="node-arrow">↗</span></div>
+            <div class="node-sub">Audio Interface</div>
+          </a>
+
+          <a href="https://jp.yamaha.com/products/audio_visual/av_receivers_amps/rx-v6a/index.html" target="_blank" rel="noopener noreferrer" class="route-node is-link" style="left: 65.65%; top: 84.64%; width: 14.78%; height: 11.43%;">
+            <div class="node-title">YAMAHA RX-V6A <span class="node-arrow">↗</span></div>
+            <div class="node-sub">AV Receiver</div>
+          </a>
+
+          <a href="https://mezeaudio.jp/99-classics/" target="_blank" rel="noopener noreferrer" class="route-node is-link" style="left: 86.30%; top: 84.64%; width: 11.96%; height: 11.43%;">
+            <div class="node-title">Meze Audio <span class="node-arrow">↗</span></div>
+            <div class="node-sub">99 Classics</div>
+          </a>
+        </div>
       </div>
     </section>
 
@@ -304,8 +488,6 @@
             <span class="part-arrow">↗</span>
           </div>
         </a>
-        </div>
-        </a>
       </div>
     </div>
   </div>
@@ -444,7 +626,7 @@
     </div>
   </div>
 
-  <!-- 5. Desk Accessory (★ 反映完了) -->
+  <!-- 5. Desk Accessory -->
   <div class="pop-overlay" id="modal-desk">
     <div class="pop-modal">
       <div class="pop-header">
@@ -455,7 +637,6 @@
         <button type="button" class="pop-close" aria-label="閉じる">&times;</button>
       </div>
       <div class="parts-grid">
-        <!-- WALLHACK SP-004 -->
         <a href="https://wallhack.com/ja-jp/products/sp-004-white" target="_blank" rel="noopener noreferrer" class="part-item">
           <div class="part-thumb"><img src="images/sp004.jpg" alt="WALLHACK SP-004"></div>
           <div class="part-info">
@@ -464,7 +645,6 @@
             <span class="part-arrow">↗</span>
           </div>
         </a>
-        <!-- DA112 Monitor Arm -->
         <a href="https://kaiteki-work.com/products/detail.php?product_id=47" target="_blank" rel="noopener noreferrer" class="part-item">
           <div class="part-thumb"><img src="images/da112.jpg" alt="DA112 Monitor Arm"></div>
           <div class="part-info">
@@ -473,7 +653,6 @@
             <span class="part-arrow">↗</span>
           </div>
         </a>
-        <!-- FIFINE BM88 -->
         <a href="https://fifinemicrophone.com/products/fifine-bm88-low-profile-mic-arm" target="_blank" rel="noopener noreferrer" class="part-item">
           <div class="part-thumb"><img src="images/bm88.jpg" alt="FIFINE BM88"></div>
           <div class="part-info">
@@ -482,7 +661,6 @@
             <span class="part-arrow">↗</span>
           </div>
         </a>
-        <!-- KEEBMAT -->
         <a href="https://keebmat.com/?srsltid=AfmBOooFgw2VbiY2QXf2kJqdLIKfKM8unsnO_RffbjnjHZDhv4KNeoaE#" target="_blank" rel="noopener noreferrer" class="part-item">
           <div class="part-thumb"><img src="images/keebmat.jpg" alt="KEEBMAT"></div>
           <div class="part-info">
@@ -495,7 +673,7 @@
     </div>
   </div>
 
-  <!-- 6. Chair (★ 反映完了) -->
+  <!-- 6. Chair -->
   <div class="pop-overlay" id="modal-chair">
     <div class="pop-modal">
       <div class="pop-header">
@@ -506,7 +684,6 @@
         <button type="button" class="pop-close" aria-label="閉じる">&times;</button>
       </div>
       <div class="parts-grid">
-        <!-- Gesture -->
         <a href="https://jp.steelcase.com/products/gesture?srsltid=AfmBOorG_up-TpJA0FtoGDY_ogYuJFs9LwS-kRJtRuTBRwDwZ9KDwK6M&variant=43617303953575" target="_blank" rel="noopener noreferrer" class="part-item">
           <div class="part-thumb"><img src="images/gesture.jpg" alt="Steelcase Gesture"></div>
           <div class="part-info">
@@ -519,7 +696,7 @@
     </div>
   </div>
 
-  <!-- 7. Wish List (★ 反映完了) -->
+  <!-- 7. Wish List -->
   <div class="pop-overlay" id="modal-wishlist">
     <div class="pop-modal">
       <div class="pop-header">
@@ -530,7 +707,6 @@
         <button type="button" class="pop-close" aria-label="閉じる">&times;</button>
       </div>
       <div class="parts-grid">
-        <!-- NINX NX60OG -->
         <a href="https://hypeshop.jp/collections/pcba-1/products/ninx-studio-nx60og" target="_blank" rel="noopener noreferrer" class="part-item">
           <div class="part-thumb"><img src="images/nx60og.jpg" alt="NINX NX60OG"></div>
           <div class="part-info">
@@ -539,7 +715,6 @@
             <span class="part-arrow">↗</span>
           </div>
         </a>
-        <!-- TOFU60 3.0 -->
         <a href="https://kbdfans.cn/ja/products/tofu60-3-0" target="_blank" rel="noopener noreferrer" class="part-item">
           <div class="part-thumb"><img src="images/tofu60.jpg" alt="TOFU60 3.0"></div>
           <div class="part-info">
@@ -548,7 +723,6 @@
             <span class="part-arrow">↗</span>
           </div>
         </a>
-        <!-- LEDIC EXARM DIVA -->
         <a href="https://www.amazon.co.jp/dp/B0C5X6DCDJ/?coliid=IZL62BOAV3UB6&colid=1MOG46CIA9LA6&ref_=list_c_wl_lv_ov_lig_dp_it&th=1" target="_blank" rel="noopener noreferrer" class="part-item">
           <div class="part-thumb"><img src="images/exarm-diva.jpg" alt="LEDIC EXARM DIVA"></div>
           <div class="part-info">
@@ -557,7 +731,6 @@
             <span class="part-arrow">↗</span>
           </div>
         </a>
-        <!-- Kali Audio LP-6 V2 -->
         <a href="https://www.amazon.co.jp/Kali-Audio-White-%E3%83%91%E3%83%AF%E3%83%BC%E3%83%89%E3%83%A2%E3%83%8B%E3%82%BF%E3%83%BC%E3%82%B9%E3%83%94%E3%83%BC%E3%82%AB%E3%83%BC-6-5%E3%82%A4%E3%83%B3%E3%83%81%E3%82%A6%E3%83%BC%E3%83%8F%E3%83%BC/dp/B0HMVPMJP1/ref=ast_sto_dp_puis?ufe=app_do%3Aamzn1.fos.f851e75d-a860-4774-84a1-525c65264f29" target="_blank" rel="noopener noreferrer" class="part-item">
           <div class="part-thumb"><img src="images/lp6v2.jpg" alt="Kali Audio LP-6 V2"></div>
           <div class="part-info">
@@ -566,7 +739,6 @@
             <span class="part-arrow">↗</span>
           </div>
         </a>
-        <!-- ATH-R70xa -->
         <a href="https://www.audio-technica.co.jp/product/ATH-R70xa" target="_blank" rel="noopener noreferrer" class="part-item">
           <div class="part-thumb"><img src="images/r70xa.jpg" alt="ATH-R70xa"></div>
           <div class="part-info">
@@ -575,7 +747,6 @@
             <span class="part-arrow">↗</span>
           </div>
         </a>
-        <!-- HomePod mini 2 -->
         <a href="https://www.apple.com/jp/homepod-mini/" target="_blank" rel="noopener noreferrer" class="part-item">
           <div class="part-thumb"><img src="images/homepodmini.jpg" alt="HomePod mini 2"></div>
           <div class="part-info">
@@ -584,7 +755,6 @@
             <span class="part-arrow">↗</span>
           </div>
         </a>
-        <!-- Aqara Hub M3 -->
         <a href="https://www.aqara.com/jp/product/hub-m3/" target="_blank" rel="noopener noreferrer" class="part-item">
           <div class="part-thumb"><img src="images/hubm3.jpg" alt="Aqara Hub M3"></div>
           <div class="part-info">
@@ -593,7 +763,6 @@
             <span class="part-arrow">↗</span>
           </div>
         </a>
-        <!-- IKEA GRILLPLATS -->
         <a href="https://www.ikea.com/jp/ja/p/grillplats-plug-smart-10624743" target="_blank" rel="noopener noreferrer" class="part-item">
           <div class="part-thumb"><img src="images/grillplats.jpg" alt="IKEA GRILLPLATS"></div>
           <div class="part-info">
@@ -602,9 +771,8 @@
             <span class="part-arrow">↗</span>
           </div>
         </a>
-        <!-- Braided (Utility Series) -->
         <a href="https://wiredin.design/products/braided-utility-cable?variant=67755622301850" target="_blank" rel="noopener noreferrer" class="part-item">
-          <div class="part-thumb"><img src="images/braided-utility-pearl-1-5m-silver.jpg" alt="IKEA GRILLPLATS"></div>
+          <div class="part-thumb"><img src="images/braided-utility-pearl-1-5m-silver.jpg" alt="Braided Utility Cable"></div>
           <div class="part-info">
             <span class="part-cat">Keyboard Cable</span>
             <h3 class="part-name">Braided (Utility Series)</h3>
@@ -618,7 +786,7 @@
   <!-- 3D Touch ポップアップ開閉スクリプト -->
   <script>
     document.addEventListener('click', function(e) {
-      const btn = e.target.closest('.cat-btn');
+      const btn = e.target.closest('.cat-btn, .js-open-modal');
       if (btn) {
         const targetId = btn.getAttribute('data-target');
         const modal = document.getElementById(targetId);
