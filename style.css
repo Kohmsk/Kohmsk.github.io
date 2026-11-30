@@ -168,7 +168,7 @@ body::after {
 }
 
 /* ========================================================= */
-/* Apple Liquid Glass カード（min-width: 0 でスマホはみ出し防止）*/
+/* Apple Liquid Glass カード                                 */
 /* ========================================================= */
 .card {
   min-width: 0;
@@ -816,7 +816,7 @@ body::after {
 }
 
 /* ========================================================= */
-/* インタラクティブ配線図カード (PC版: 直交配線図)            */
+/* インタラクティブ配線図カード (PC/スマホ共通スケーリング)     */
 /* ========================================================= */
 .routing-card {
   grid-column: span 3;
@@ -836,23 +836,24 @@ body::after {
 }
 
 .routing-scroll-wrap {
+  position: relative;
   width: 100%;
   max-width: 100%;
-  min-width: 0;
-  overflow-x: auto;
-  overflow-y: hidden;
+  aspect-ratio: 920 / 560;
+  overflow: hidden;
   border-radius: 20px;
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.55);
   box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.65);
-  -webkit-overflow-scrolling: touch;
 }
 
 .routing-canvas {
-  position: relative;
-  width: 100%;
-  min-width: 860px;
-  aspect-ratio: 920 / 560;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 920px;
+  height: 560px;
+  transform-origin: top left;
 }
 
 .routing-lines {
@@ -1193,56 +1194,9 @@ body::after {
     gap: 8px;
   }
 
-  /* スマホ時は配線図の860px固定を解除し、画面幅に収まる縦型レイアウトへ自動変換 */
-  .routing-scroll-wrap {
-    overflow-x: visible;
-  }
-
+  /* 初期読み込み瞬間からWebViewに920px幅と誤認させないためのフォールバック倍率 */
   .routing-canvas {
-    min-width: 0 !important;
-    width: 100% !important;
-    aspect-ratio: auto !important;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    padding: 12px;
-  }
-
-  .routing-lines,
-  .routing-canvas .cable-pill,
-  .routing-canvas .port-tag {
-    display: none !important;
-  }
-
-  .routing-canvas .zone-label {
-    position: static !important;
-    display: block;
-    margin: 12px 0 2px 4px;
-  }
-
-  .routing-canvas .zone-label:first-of-type {
-    margin-top: 2px;
-  }
-
-  .routing-canvas .route-node {
-    position: static !important;
-    left: auto !important;
-    top: auto !important;
-    width: 100% !important;
-    height: auto !important;
-    padding: 11px 14px;
-  }
-
-  .routing-canvas .route-node.is-core {
-    padding: 16px;
-  }
-
-  .routing-canvas .node-title {
-    font-size: 13px;
-  }
-
-  .routing-canvas .node-sub {
-    font-size: 11px;
+    transform: scale(0.36);
   }
 
   .video-grid {
