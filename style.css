@@ -8,6 +8,8 @@
 html {
   background-color: #e8eef5;
   min-height: 100%;
+  width: 100%;
+  overflow-x: hidden;
 }
 
 body {
@@ -17,7 +19,9 @@ body {
   line-height: 1.5;
   padding: 48px 16px;
   -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
   position: relative;
+  width: 100%;
   min-height: 100vh;
   overflow-x: hidden;
 }
@@ -119,7 +123,6 @@ body::after {
   animation: inkDropCycle4 20s cubic-bezier(0.25, 1, 0.5, 1) infinite 15s;
 }
 
-/* 縦横比をわずかに変えながら広げ、輪郭なしで有機的に漂うアニメーション */
 @keyframes inkDropCycle1 {
   0% { transform: translate3d(-20px, -15px, 0) scale(0.42, 0.36) rotate(0deg); opacity: 0.05; }
   12% { transform: translate3d(-10px, -5px, 0) scale(0.82, 0.72) rotate(25deg); opacity: 0.95; }
@@ -154,19 +157,22 @@ body::after {
 
 /* --- Bento Grid コンテナ --- */
 .bento-container {
+  width: 100%;
   max-width: 960px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
   position: relative;
   z-index: 1;
 }
 
 /* ========================================================= */
-/* Apple Liquid Glass カード（白濁を抑え、屈折エッジを強調）   */
+/* Apple Liquid Glass カード（min-width: 0 でスマホはみ出し防止）*/
 /* ========================================================= */
 .card {
+  min-width: 0;
+  width: 100%;
   background: radial-gradient(
     ellipse at 50% 50%,
     rgba(255, 255, 255, 0.06) 0%,
@@ -212,6 +218,7 @@ body::after {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 8px;
   margin-bottom: 16px;
 }
 
@@ -228,6 +235,7 @@ body::after {
     0 2px 6px rgba(15, 23, 42, 0.03);
   padding: 4px 12px;
   border-radius: 9999px;
+  white-space: nowrap;
 }
 
 .card-subtitle {
@@ -286,7 +294,7 @@ body::after {
 
 .video-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
 }
 
@@ -437,7 +445,7 @@ body::after {
 
 .gallery-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
 }
 
@@ -476,7 +484,7 @@ body::after {
 
 .links-list {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
 }
 
@@ -812,6 +820,7 @@ body::after {
 /* ========================================================= */
 .routing-card {
   grid-column: span 3;
+  min-width: 0;
 }
 
 .routing-mode-pill {
@@ -828,6 +837,8 @@ body::after {
 
 .routing-scroll-wrap {
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
   overflow-x: auto;
   overflow-y: hidden;
   border-radius: 20px;
@@ -1108,7 +1119,7 @@ body::after {
 }
 
 /* ========================================================= */
-/* レスポンシブ対応 (スマホ用GPU軽量化＆レイアウト調整)     */
+/* レスポンシブ対応 (スマホ用GPU軽量化＆自動1列レイアウト)   */
 /* ========================================================= */
 @media (max-width: 1024px) {
   .parts-grid {
@@ -1118,35 +1129,35 @@ body::after {
 
 @media (max-width: 768px) {
   body {
-    padding: 24px 12px;
+    padding: 20px 12px;
   }
 
   html::before {
-    width: 480px;
-    height: 480px;
+    width: 340px;
+    height: 340px;
     top: 4%;
-    left: 6%;
+    left: 2%;
   }
 
   html::after {
-    width: 440px;
-    height: 440px;
+    width: 320px;
+    height: 320px;
     top: 18%;
-    right: 4%;
+    right: 2%;
   }
 
   body::before {
-    width: 460px;
-    height: 460px;
+    width: 340px;
+    height: 340px;
     top: 40%;
-    left: 8%;
+    left: 4%;
   }
 
   body::after {
-    width: 420px;
-    height: 420px;
-    top: 52%;
-    right: 6%;
+    width: 300px;
+    height: 300px;
+    top: 54%;
+    right: 2%;
   }
 
   .cat-btn,
@@ -1157,7 +1168,7 @@ body::after {
   }
 
   .bento-container {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 12px;
   }
 
@@ -1171,6 +1182,11 @@ body::after {
     grid-column: span 1;
   }
 
+  .card {
+    padding: 20px 16px;
+    border-radius: 24px;
+  }
+
   .routing-card .card-header {
     flex-direction: column;
     align-items: flex-start;
@@ -1178,35 +1194,41 @@ body::after {
   }
 
   .video-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 12px;
   }
 
   .profile-card {
     flex-direction: column;
     text-align: center;
-    padding: 24px;
+    padding: 24px 16px;
   }
 
   .category-buttons-grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
   }
 
   .gallery-grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 8px;
   }
 
   .links-list {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .parts-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     padding: 16px 20px 24px;
   }
 
   .pop-modal {
     max-height: 90vh;
+    border-radius: 26px;
+  }
+
+  .pop-header {
+    padding: 18px 20px 14px;
   }
 }
