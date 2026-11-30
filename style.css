@@ -816,7 +816,7 @@ body::after {
 }
 
 /* ========================================================= */
-/* インタラクティブ配線図カード (高透過 Liquid Glass 仕様)     */
+/* インタラクティブ配線図カード (PC版: 直交配線図)            */
 /* ========================================================= */
 .routing-card {
   grid-column: span 3;
@@ -1191,6 +1191,58 @@ body::after {
     flex-direction: column;
     align-items: flex-start;
     gap: 8px;
+  }
+
+  /* スマホ時は配線図の860px固定を解除し、画面幅に収まる縦型レイアウトへ自動変換 */
+  .routing-scroll-wrap {
+    overflow-x: visible;
+  }
+
+  .routing-canvas {
+    min-width: 0 !important;
+    width: 100% !important;
+    aspect-ratio: auto !important;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px;
+  }
+
+  .routing-lines,
+  .routing-canvas .cable-pill,
+  .routing-canvas .port-tag {
+    display: none !important;
+  }
+
+  .routing-canvas .zone-label {
+    position: static !important;
+    display: block;
+    margin: 12px 0 2px 4px;
+  }
+
+  .routing-canvas .zone-label:first-of-type {
+    margin-top: 2px;
+  }
+
+  .routing-canvas .route-node {
+    position: static !important;
+    left: auto !important;
+    top: auto !important;
+    width: 100% !important;
+    height: auto !important;
+    padding: 11px 14px;
+  }
+
+  .routing-canvas .route-node.is-core {
+    padding: 16px;
+  }
+
+  .routing-canvas .node-title {
+    font-size: 13px;
+  }
+
+  .routing-canvas .node-sub {
+    font-size: 11px;
   }
 
   .video-grid {
