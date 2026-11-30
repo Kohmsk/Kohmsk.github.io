@@ -109,7 +109,7 @@
       </div>
     </section>
 
-    <!-- 4.5. デスク配線図カード (全幅・インタラクティブ) -->
+    <!-- 4.5. デスク配線図カード (PC/スマホ共通・直交配線図) -->
     <section class="card routing-card">
       <div class="card-header">
         <div>
@@ -251,7 +251,7 @@
           </button>
 
           <!-- ================= 04 DISPLAYS (公開デバイス・リンク化) ================= -->
-          <a href="https://www.amazon.co.jp/Amzfast-%E3%82%B2%E3%83%BC%E3%83%9F%E3%83%B3%E3%82%B0%E3%83%A2%E3%83%8B%E3%82%BF%E3%83%BC-%E6%9B%B2%E9%9D%A2%E3%82%A6%E3%83%AB%E3%83%88%E3%83%A9%E3%83%AF%E3%82%A4%E3%83%89-3440x1440-130-sRGB/dp/B0DZ6LG8PZ?ref_=ast_sto_dp&th=1&psc=1" target="_blank" rel="noopener noreferrer" class="route-node is-link" style="left: 78.26%; top: 6.79%; width: 20.00%; height: 12.14%;">
+          <a href="https://www.amazon.co.jp/Amzfast-%E3%82%B2%E3%83%BC%E3%83%9F%E3%83%B3%E3%82%B0%E3%83%A2%E3%83%8B%E3%82%BF%E3%83%BC-%E6%9B%B2%E9%9D%A2%E3%82%A6%E3%83%AB%E3%83%88%E3%83%A9%E3%83%AF%E3%82%A4%E3%89%89-3440x1440-130-sRGB/dp/B0DZ6LG8PZ?ref_=ast_sto_dp&th=1&psc=1" target="_blank" rel="noopener noreferrer" class="route-node is-link" style="left: 78.26%; top: 6.79%; width: 20.00%; height: 12.14%;">
             <span class="port-tag left" style="top: 50%;">DP</span>
             <div class="node-title">Main Monitor <span class="node-arrow">↗</span></div>
             <div class="node-sub">34" Curved Ultrawide</div>
@@ -783,8 +783,21 @@
     </div>
   </div>
 
-  <!-- 3D Touch ポップアップ開閉スクリプト -->
+  <!-- 3D Touch ポップアップ開閉 & 配線図スケーリングスクリプト -->
   <script>
+    // --- 配線図キャンバス自動スケーリング（PC/スマホ共通で直交配線図を維持） ---
+    function updateRoutingScale() {
+      const wrap = document.querySelector('.routing-scroll-wrap');
+      const canvas = document.querySelector('.routing-canvas');
+      if (wrap && canvas) {
+        const scale = wrap.clientWidth / 920;
+        canvas.style.transform = `scale(${scale})`;
+      }
+    }
+    window.addEventListener('resize', updateRoutingScale);
+    window.addEventListener('DOMContentLoaded', updateRoutingScale);
+    updateRoutingScale();
+
     document.addEventListener('click', function(e) {
       const btn = e.target.closest('.cat-btn, .js-open-modal');
       if (btn) {
@@ -813,52 +826,40 @@
       }
     });
 
+    // --- 写真ギャラリー ライトボックス拡大機能 ---
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+
+    document.querySelectorAll('.photo-item img').forEach(img => {
+      img.addEventListener('click', () => {
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+        lightbox.classList.add('is-active');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+
+    if (lightbox) {
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox || e.target.closest('.lightbox-close')) {
+          lightbox.classList.remove('is-active');
+          document.body.style.overflow = '';
+        }
+      });
+    }
+
+    // Escキー対応
     window.addEventListener('keydown', function(e) {
       if (e.key === 'Escape') {
         document.querySelectorAll('.pop-overlay.is-active').forEach(function(m) {
           m.classList.remove('is-active');
         });
+        if (lightbox && lightbox.classList.contains('is-active')) {
+          lightbox.classList.remove('is-active');
+        }
         document.body.style.overflow = '';
       }
     });
-
-
-  // --- 写真ギャラリー ライトボックス拡大機能 ---
-  const lightbox = document.getElementById('lightbox');
-  const lightboxImg = document.getElementById('lightbox-img');
-
-  // 写真クリックで拡大
-  document.querySelectorAll('.photo-item img').forEach(img => {
-    img.addEventListener('click', () => {
-      lightboxImg.src = img.src;
-      lightboxImg.alt = img.alt;
-      lightbox.classList.add('is-active');
-      document.body.style.overflow = 'hidden';
-    });
-  });
-
-  // 背景 または 「×」ボタンクリックで閉じる
-  if (lightbox) {
-    lightbox.addEventListener('click', (e) => {
-      if (e.target === lightbox || e.target.closest('.lightbox-close')) {
-        lightbox.classList.remove('is-active');
-        document.body.style.overflow = '';
-      }
-    });
-  }
-
-  // Escキー対応
-  window.addEventListener('keydown', function(e) {
-    if (e.key === 'Escape') {
-      document.querySelectorAll('.pop-overlay.is-active').forEach(function(m) {
-        m.classList.remove('is-active');
-      });
-      if (lightbox && lightbox.classList.contains('is-active')) {
-        lightbox.classList.remove('is-active');
-      }
-      document.body.style.overflow = '';
-    }
-  });
   </script>
 
 </body>
