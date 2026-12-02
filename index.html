@@ -297,17 +297,17 @@
     <p>&copy; 2026 Kōh. All rights reserved.</p>
   </footer>
   
-  <!-- 写真拡大用ライトボックス -->
+  <!-- 写真・プラグイン画面拡大用ライトボックス -->
   <div class="lightbox-overlay" id="lightbox">
     <button type="button" class="lightbox-close" aria-label="閉じる">&times;</button>
-    <img src="" alt="Enlarged Photo" class="lightbox-img" id="lightbox-img">
+    <img src="" alt="Enlarged Image" class="lightbox-img" id="lightbox-img">
   </div>
 
   <!-- ========================================================= -->
   <!-- 3D Touch風 ポップアップモーダル群                         -->
   <!-- ========================================================= -->
 
-  <!-- ★新規追加: UA LUNA プラグインチェーン解説モーダル -->
+  <!-- UA LUNA プラグインチェーン解説モーダル（スクショ拡大対応） -->
   <div class="pop-overlay" id="modal-luna">
     <div class="pop-modal">
       <div class="pop-header">
@@ -347,6 +347,10 @@
               <span class="step-role is-blue">Noise Reduction</span>
             </div>
             <h3 class="step-plugin">Bertom Denoiser Classic</h3>
+            <div class="luna-shot">
+              <img src="images/luna_denoiser.png" alt="Bertom Denoiser Classic 設定画面">
+              <span class="shot-zoom-badge">拡大 ↗</span>
+            </div>
             <p class="step-desc">コンプレッサーで音圧を持ち上げる前に、空調音やPCファンの暗騒音を除去。低域と超高域を重点的に抑え、声の芯を残したまま無音時の静寂を作ります。</p>
             <div class="step-params"><span>Threshold: -45.0 dB</span><span>25Hz: -10.6 dB</span><span>16kHz: -11.0 dB</span><span>HF BIAS: ON</span></div>
           </div>
@@ -358,6 +362,10 @@
               <span class="step-role is-blue">FET Compressor</span>
             </div>
             <h3 class="step-plugin">Universal Audio 1176LN</h3>
+            <div class="luna-shot">
+              <img src="images/luna_1176.png" alt="Universal Audio 1176LN 設定画面">
+              <span class="shot-zoom-badge">拡大 ↗</span>
+            </div>
             <p class="step-desc">声の立ち上がりの鋭さを整え、小さな囁き声から大きな笑い声までの音量差を均一化。通話や配信で聞き取りやすい安定した音圧と輪郭を作ります。</p>
             <div class="step-params"><span>Ratio: 4:1</span><span>Attack: ~4</span><span>Release: ~5</span></div>
           </div>
@@ -369,6 +377,10 @@
               <span class="step-role is-blue">Analog Preamp Color</span>
             </div>
             <h3 class="step-plugin">Waves Rogue Pre-Focus</h3>
+            <div class="luna-shot">
+              <img src="images/luna_prefocus.png" alt="Waves Rogue Pre-Focus 設定画面">
+              <span class="shot-zoom-badge">拡大 ↗</span>
+            </div>
             <p class="step-desc">アナログ回路特有の心地よい倍音と艶を付加するプリアンプ処理。「SILK」モジュールを選択し、低域の膨らみを整理しつつ声に温かみと存在感を与えます。</p>
             <div class="step-params"><span>Module: SILK</span><span>Bass Relief: ON</span></div>
           </div>
@@ -380,6 +392,10 @@
               <span class="step-role is-blue">De-Esser</span>
             </div>
             <h3 class="step-plugin">Techivation T-De-Esser 2</h3>
+            <div class="luna-shot">
+              <img src="images/luna_deesser.png" alt="Techivation T-De-Esser 2 設定画面">
+              <span class="shot-zoom-badge">拡大 ↗</span>
+            </div>
             <p class="step-desc">コンプと倍音付加で強調された「サ行・タ行」の鋭い歯擦音だけをピンポイントで抑制。高域の抜け感を損なわず耳に刺さらない聴き心地に仕上げます。</p>
             <div class="step-params"><span>Range: Hi-End</span><span>Threshold: -41.9 dB</span><span>Intensity: 4.0:1</span><span>Sharpness: 10dB</span></div>
           </div>
@@ -391,6 +407,10 @@
               <span class="step-role is-blue">Plate Reverb</span>
             </div>
             <h3 class="step-plugin">UA Pure Plate Reverb</h3>
+            <div class="luna-shot">
+              <img src="images/luna_pureplate.png" alt="UA Pure Plate Reverb 設定画面">
+              <span class="shot-zoom-badge">拡大 ↗</span>
+            </div>
             <p class="step-desc">処理後のドライすぎる生声に自然な空気感と奥行きをわずかにブレンド。長時間通話でも聴き疲れしない立体的な空間ニュアンスを加えています。</p>
             <div class="step-params"><span>Reverb Time: ~1.5s</span><span>Pre Delay: 0ms</span><span>Mix: Subtle (~18%)</span></div>
           </div>
@@ -712,12 +732,13 @@
       }
     });
 
-    // 写真ギャラリー ライトボックス拡大機能
+    // 写真ギャラリー & LUNAプラグイン画面 ライトボックス拡大機能
     const lightbox = document.getElementById('lightbox');
     const lightboxImg = document.getElementById('lightbox-img');
 
-    document.querySelectorAll('.photo-item img').forEach(img => {
-      img.addEventListener('click', () => {
+    document.querySelectorAll('.photo-item img, .luna-shot img').forEach(img => {
+      img.addEventListener('click', (e) => {
+        e.stopPropagation();
         lightboxImg.src = img.src;
         lightboxImg.alt = img.alt;
         lightbox.classList.add('is-active');
@@ -734,15 +755,19 @@
       });
     }
 
-    // Escキー対応
+    // Escキー対応（ライトボックスを先に閉じ、次にモーダルを閉じる）
     window.addEventListener('keydown', function(e) {
       if (e.key === 'Escape') {
+        if (lightbox && lightbox.classList.contains('is-active')) {
+          lightbox.classList.remove('is-active');
+          if (!document.querySelector('.pop-overlay.is-active')) {
+            document.body.style.overflow = '';
+          }
+          return;
+        }
         document.querySelectorAll('.pop-overlay.is-active').forEach(function(m) {
           m.classList.remove('is-active');
         });
-        if (lightbox && lightbox.classList.contains('is-active')) {
-          lightbox.classList.remove('is-active');
-        }
         document.body.style.overflow = '';
       }
     });
