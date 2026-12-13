@@ -8,6 +8,11 @@
 </head>
 <body>
 
+<!-- WebGL 2 Liquid Glass + パーティクル背景 -->
+<canvas id="liquid-glass-bg" aria-hidden="true"></canvas>
+
+<!-- 既存の <main class="bento-container"> やモーダル群はそのまま -->
+
 <!-- 背景パーティクル用Canvas（既存のコンテンツより上に配置） -->
 <canvas id="bg-particles" aria-hidden="true"></canvas>
 
@@ -777,5 +782,7 @@
   </script>
 
   <script type="module" src="bg-particles.js"></script>
+
+  <script src="liquid-glass-bg.js"></script>
 </body>
 </html>
