@@ -1439,3 +1439,112 @@ body::after {
   position: relative;
   z-index: 1;
 }
+
+/* WebGL 2 Liquid Glass 背景キャンバス */
+#liquid-glass-bg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* WebGL 2 Liquid Glass 背景キャンバス */
+#liquid-glass-bg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* WebGL 2 起動時：既存インクを非表示にし、カード本体を透明化してWebGLの屈折を活かす */
+html.liquid-glass-active {
+  background-color: #080d1c;
+}
+
+html.liquid-glass-active::before,
+html.liquid-glass-active::after,
+html.liquid-glass-active body::before,
+html.liquid-glass-active body::after {
+  display: none !important;
+}
+
+html.liquid-glass-active body {
+  color: #f8fafc;
+}
+
+/* カード本体：枠線・ぼかしはWebGLシェーダーに完全委譲 */
+html.liquid-glass-active .card {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+}
+
+/* テキスト・見出し・バッジのダークガラス最適化 */
+html.liquid-glass-active .name,
+html.liquid-glass-active .cat-label,
+html.liquid-glass-active .card-title,
+html.liquid-glass-active .route-title {
+  color: #f8fafc;
+}
+
+html.liquid-glass-active .role,
+html.liquid-glass-active .bio,
+html.liquid-glass-active .status-detail,
+html.liquid-glass-active .card-subtitle,
+html.liquid-glass-active .route-sub,
+html.liquid-glass-active .footer {
+  color: rgba(241, 245, 249, 0.78);
+}
+
+html.liquid-glass-active .badge,
+html.liquid-glass-active .zone-label {
+  color: #7dd3fc;
+  background: rgba(125, 211, 252, 0.14);
+  border-color: rgba(125, 211, 252, 0.3);
+}
+
+html.liquid-glass-active .status-text {
+  color: #34d399;
+}
+
+/* カード内のサブ要素（ボタン・配線図ノード・リンクピル）をクリアガラス調に */
+html.liquid-glass-active .cat-btn,
+html.liquid-glass-active .route-node,
+html.liquid-glass-active .link-pill {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #f8fafc;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+html.liquid-glass-active .cat-btn:hover,
+html.liquid-glass-active .route-node:hover,
+html.liquid-glass-active .link-pill:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(125, 211, 252, 0.65);
+  color: #ffffff;
+}
+
+html.liquid-glass-active .wire-path {
+  stroke: rgba(226, 232, 240, 0.45);
+}
+
+html.liquid-glass-active .wire-path.wire-accent {
+  stroke: #38bdf8;
+}
