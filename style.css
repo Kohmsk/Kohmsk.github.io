@@ -1596,6 +1596,31 @@ a {
   }
 }
 
+@media (max-width: 768px) {
+  .ef-sec-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .ef-head-decor {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .node-graph-viewport {
+    overflow-x: hidden;
+  }
+  .bp-canvas-wrap {
+    width: 100%;
+    height: auto;
+  }
+  .bp-inspector {
+    position: static;
+    width: 100%;
+    border-left-width: 3px;
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+  }
+}
+
 @media (max-width: 640px) {
   .container { padding-inline: 18px; }
   .glass-stage { aspect-ratio: 4 / 3; }
