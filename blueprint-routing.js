@@ -88,10 +88,10 @@
     routes: [
       // Network
       { from: 'modem', to: 'router', layer: 'net', kind: 'pipe-net', label: 'LAN', labelAt: 2, cells: [[5,2],[6,2],[7,2],[8,2],[9,2],[10,2]] },
-      { from: 'router', to: 'pc', layer: 'net', kind: 'pipe-net', label: '10GbE', labelAt: 3, cells: [[12,3],[12,4],[8,4],[8,5],[8,6],[8,7],[8,8],[8,9],[8,10],[8,11],[8,12],[8,13],[8,14]] },
-      // Input -> Main PC (中央シャフト col 6, 7, 9 と直下 col 12 で完全分離)
-      { from: 'keychron', to: 'pc', layer: 'net', kind: 'pipe-net', label: 'USB', labelAt: 2, cells: [[5,7],[6,7],[6,8],[6,9],[6,10],[6,11],[6,12],[6,13],[6,14]] },
-      { from: 'mxmaster', to: 'pc', layer: 'net', kind: 'pipe-net', label: 'Bolt', labelAt: 2, cells: [[5,11],[7,11],[7,12],[7,13],[7,14]] },
+      { from: 'router', to: 'pc', layer: 'net', kind: 'pipe-net', label: '10GbE', labelAt: 5, cells: [[12,3],[12,4],[11,4],[10,4],[9,4],[8,4],[8,5],[8,6],[8,7],[8,8],[8,9],[8,10],[8,11],[8,12],[8,13],[8,14]] },
+      // Input -> Main PC (Keychron=col 7, MX Master=col 6, AKITSU=col 9, VADER=col 12 で完全分離＆全連続)
+      { from: 'keychron', to: 'pc', layer: 'net', kind: 'pipe-net', label: 'USB', labelAt: 3, cells: [[5,7],[6,7],[7,7],[7,8],[7,9],[7,10],[7,11],[7,12],[7,13],[7,14]] },
+      { from: 'mxmaster', to: 'pc', layer: 'net', kind: 'pipe-net', label: 'Bolt', labelAt: 2, cells: [[5,11],[6,11],[6,12],[6,13],[6,14]] },
       { from: 'akitsu', to: 'pc', layer: 'net', kind: 'pipe-net', label: '8K', labelAt: 2, cells: [[10,7],[9,7],[9,8],[9,9],[9,10],[9,11],[9,12],[9,13],[9,14]] },
       { from: 'vader', to: 'pc', layer: 'net', kind: 'pipe-net', label: 'USB', labelAt: 1, cells: [[12,12],[12,13],[12,14]] },
       // Main PC -> Displays (col:5 を通すことで 04 // DISPLAYS ピルと重ならない)
@@ -479,7 +479,7 @@
           ctx.fillText('INTERNAL AUDIO FX (TAP)', bx + 11, by + 12);
           ctx.fillStyle = '#ffffff';
           ctx.font = '700 11px "Space Grotesk", sans-serif';
-          ctx.fillText('UA LUNA → Loopback ↗', bx + 11, by + 27);
+          ctx.fillText('UA LUNA → Loopback  >', bx + 11, by + 27);
         } else {
           // 5×3 統一モジュール
           const headH = isMobileMode ? 18 : 22;
