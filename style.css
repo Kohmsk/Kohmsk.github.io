@@ -737,17 +737,28 @@ a {
   background-color: var(--yellow);
 }
 
+.ef-photo-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
 .ef-mini-toggle {
-  padding: 8px 16px;
+  padding: 8px 14px;
   border: 1px solid var(--border-dark);
   background-color: transparent;
   color: #ffffff;
   font-family: inherit;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.08em;
   cursor: pointer;
-  transition: border-color 160ms var(--ease-snap), color 160ms var(--ease-snap);
+  transition: border-color 160ms var(--ease-snap), color 160ms var(--ease-snap), background-color 160ms var(--ease-snap);
+}
+
+.ef-mini-toggle.is-on {
+  border-color: var(--yellow);
+  color: var(--yellow);
 }
 
 .ef-mini-toggle:hover {
@@ -1625,7 +1636,12 @@ a {
   .container { padding-inline: 18px; }
   .glass-stage { aspect-ratio: 4 / 3; }
   .lg-rail { right: 8px; padding: 8px 6px; gap: 6px; }
-  .lg-ring-wrap { width: 36px; height: 36px; }
+  .lg-ring-wrap { width: 34px; height: 34px; }
+  .lg-val { font-size: 11px; }
+  .lens-caption { padding: 6px 8px; }
+  .lens-slide-code,
+  .lens-hud-bottom { display: none; }
+  .lens-index { font-size: 9px; padding: 1px 4px; }
   .luna-insert { grid-template-columns: 1fr; }
   .luna-insert-img { width: 100%; height: auto; }
 }

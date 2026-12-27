@@ -17,7 +17,8 @@
     dispersion: 63,   // 色収差 0%〜250%
     highlight: 100,   // フチの極細光沢
     playing: true,
-    lensX: 0.5,
+    loupeEnabled: true,
+    lensX: 0.44,
     lensY: 0.5,
     lensW: 250,
     lensH: 250,
@@ -143,7 +144,7 @@ void main() {
   vec2 localP = fragCss - uLens.xy;
   float d = sdRoundedBox(localP, uLens.zw, uRadius);
 
-  if (d > 1.5) {
+  if (uLens.z <= 0.5 || d > 1.5) {
     fragColor = vec4(bg, 1.0);
     return;
   }
@@ -160,12 +161,14 @@ void main() {
   vec2 lensCenterUv = vec2(uLens.x / uCssRes.x, 1.0 - uLens.y / uCssRes.y);
   vec2 zoomedUv = lensCenterUv + (vUv - lensCenterUv) / max(uZoom, 1.0);
 
-  // フチ（ベベル帯）の強い凸レンズ屈折 + RGB色収差
+  // フチ（ベベル帯）の強い凸レンズ屈折 + RGB色収差（レンズサイズに比例してスケール）
   float edgeDepth = max(-d, 0.0);
-  float t = clamp(edgeDepth / 40.0, 0.0, 1.0);
+  float bevelW = min(40.0, min(uLens.z, uLens.w) * 0.42);
+  float t = clamp(edgeDepth / max(bevelW, 1.0), 0.0, 1.0);
   float invT = 1.0 - t;
 
-  float bend = (pow(invT, 2.3) + pow(invT, 5.2) * 0.65) * (uRefraction * 52.0);
+  float bendScale = min(1.0, min(uLens.z, uLens.w) / 110.0);
+  float bend = (pow(invT, 2.3) + pow(invT, 5.2) * 0.65) * (uRefraction * 52.0 * bendScale);
   vec2 refractUv = nUv * bend / uCssRes;
 
   float disp = uDispersion * 0.22;
@@ -206,6 +209,7 @@ void main() {
     const prevBtn = document.getElementById('photo-prev-btn');
     const nextBtn = document.getElementById('photo-next-btn');
     const playBtn = document.getElementById('photo-play-btn');
+    const loupeBtn = document.getElementById('photo-loupe-btn');
     const segBtns = Array.from(document.querySelectorAll('.prog-seg'));
     if (!stage || !canvas) return;
 
@@ -412,6 +416,14 @@ void main() {
         playBtn.textContent = state.playing ? 'PAUSE' : 'PLAY';
       });
     }
+    if (loupeBtn) {
+      loupeBtn.addEventListener('click', () => {
+        state.loupeEnabled = !state.loupeEnabled;
+        loupeBtn.textContent = state.loupeEnabled ? 'LOUPE: ON' : 'LOUPE: OFF';
+        loupeBtn.classList.toggle('is-on', state.loupeEnabled);
+        captionEl.style.display = state.loupeEnabled ? '' : 'none';
+      });
+    }
 
     let cssW = stage.clientWidth;
     let cssH = stage.clientHeight;
@@ -423,8 +435,15 @@ void main() {
       dpr = Math.min(window.devicePixelRatio || 1, cssW <= 640 ? 1.5 : 2);
       canvas.width = Math.max(1, Math.floor(cssW * dpr));
       canvas.height = Math.max(1, Math.floor(cssH * dpr));
-      state.lensW = cssW <= 640 ? 170 : 250;
-      state.lensH = cssW <= 640 ? 170 : 250;
+      if (cssW <= 640) {
+        state.lensW = 108;
+        state.lensH = 108;
+        state.lensR = 22;
+      } else {
+        state.lensW = 250;
+        state.lensH = 250;
+        state.lensR = 34;
+      }
     }
     resize();
     window.addEventListener('resize', resize);
@@ -488,7 +507,7 @@ void main() {
       gl.uniform2f(loc.uResolution, canvas.width, canvas.height);
       gl.uniform2f(loc.uCssRes, cssW, cssH);
       gl.uniform1f(loc.uDpr, dpr);
-      gl.uniform4f(loc.uLens, cx, cy, hw, hh);
+      gl.uniform4f(loc.uLens, cx, cy, state.loupeEnabled ? hw : 0.0, state.loupeEnabled ? hh : 0.0);
       gl.uniform1f(loc.uRadius, state.lensR);
       gl.uniform1f(loc.uZoom, state.zoom);
       gl.uniform1f(loc.uRefraction, state.refraction / 100.0);
